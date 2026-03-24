@@ -70,8 +70,8 @@ docker compose version
 
 ```bash
 # If you have git installed:
-git clone https://github.com/aysegulrana/kafka-lab.git
-cd kafka-lab
+git clone https://github.com/aysegulrana/kafka-lab-26spring.git
+cd kafka-lab-26spring
 
 # Alternatively, download and extract the zip file from the repository page
 ```
