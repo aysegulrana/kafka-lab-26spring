@@ -1,11 +1,11 @@
 # Kafka Lab
 
-This repository contains practical examples and exercises for learning Apache Kafka. The lab is designed to be completed in approximately one hour and covers the core concepts of Kafka with hands-on Python code.
+This repository contains practical examples and exercises for learning Apache Kafka. The lab is designed to cover the core concepts of Kafka with hands-on Python code.
 
 ## Prerequisites
 
 - Python 3.6+
-- Docker and Docker Compose (or Homebrew on macOS)
+- Docker and Docker Compose
 - Basic understanding of messaging systems
 
 ## Complete Setup Instructions (From Scratch)
@@ -90,7 +90,7 @@ pip install -r requirements.txt
 
 ### Step 5 — Start Kafka
 
-#### Windows / Linux — Docker Compose (Recommended)
+Use Docker Compose regardless of your operating system:
 
 ```bash
 # Start ZooKeeper and Kafka
@@ -102,18 +102,18 @@ docker ps
 
 You should see `zookeeper` and `kafka` in the list.
 
-> **Port note:** When using Docker, `config.py` is pre-configured to connect on port `29092`. This is intentional — it is the external listener that Docker exposes to your host machine. Port `9092` is internal to the Docker network and cannot be reached from your Python scripts directly.
+> **Port note:** `config.py` is pre-configured to connect on port `29092`. This is intentional — it is the external listener that Docker exposes to your host machine. Port `9092` is internal to the Docker network and cannot be reached from your Python scripts directly.
 
-#### macOS — Automated Script (Recommended)
+#### macOS only — fallback if Docker networking doesn't work
 
-macOS users may encounter networking issues with Dockerized Kafka. Use the provided setup script instead:
+Some Mac users (especially on Apple Silicon) occasionally hit networking issues with Dockerized Kafka. If your producer can't connect after `docker compose up -d`, use the Homebrew-based setup script as an alternative:
 
 ```bash
 chmod +x setup_mac.sh
 ./setup_mac.sh
 ```
 
-This script will install Kafka via Homebrew, set up a virtual environment, install dependencies, and create `activate_lab.sh` / `stop_lab.sh` helper scripts.
+This installs Kafka locally via Homebrew (no Docker needed), sets up a virtual environment, installs dependencies, and creates `activate_lab.sh` / `stop_lab.sh` helper scripts. Note that `brew install kafka` downloads a full Java runtime if you don't already have one, so this can take 5–10 minutes.
 
 After setup, start the lab with:
 
