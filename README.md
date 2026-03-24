@@ -165,9 +165,54 @@ Measures producer and consumer throughput and latency:
 python performance_tests.py
 ```
 
+## Commands to Copy
+
+### Start / Stop Kafka
+
+```bash
+docker compose up -d       # start ZooKeeper + Kafka
+docker compose down        # stop and remove containers
+docker ps                  # check containers are running
+```
+
+### Activate Virtual Environment
+
+```bash
+source venv/bin/activate          # macOS / Linux
+venv\Scripts\activate             # Windows
+```
+
+### Examples
+
+```bash
+python kafka_examples.py producer
+python kafka_examples.py consumer
+python kafka_examples.py analytics
+python performance_tests.py
+```
+
+### Exercises
+
+```bash
+python exercises.py ex1_producer
+python exercises.py ex1_consumer
+
+python exercises.py ex2_producer
+python exercises.py ex2_consumer
+python exercises.py ex2_dlq_consumer
+
+python exercises.py ex3
+
+python exercises.py ex4_producer
+python exercises.py ex4_consumer
+
+python exercises.py ex5_producer
+python exercises.py ex5_consumer
+```
+
 ## Lab Exercises
 
-Open `exercises.py` to find the guided exercises. Each exercise includes a description and `TODO` comments for you to implement. The exercises cover:
+Open `exercises_todo.py` to find the guided exercises. Each exercise includes a description and `TODO` comments for you to implement. The exercises cover:
 
 - **Exercise 1 — Basic Producer/Consumer:** Produce 100 messages and consume them.
 - **Exercise 2 — Dead Letter Queue:** Route failed messages to a secondary topic for later inspection.
